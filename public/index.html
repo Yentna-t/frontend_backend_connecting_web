@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Knowledge CRUD</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">CRUD REST API + SQLite</p>
+            <h1>Learning Knowledge</h1>
+          </div>
+          <div class="status-pill" id="apiStatus">Checking API...</div>
+        </header>
+
+        <section class="toolbar" aria-label="Lesson filters">
+          <label class="field search-field">
+            <span>ค้นหา</span>
+            <input id="searchInput" type="search" placeholder="ค้นหาชื่อหรือรายละเอียด" />
+          </label>
+          <label class="field">
+            <span>หมวดหมู่</span>
+            <select id="categoryFilter">
+              <option value="">ทั้งหมด</option>
+            </select>
+          </label>
+          <button class="secondary-button" id="clearFiltersButton" type="button">ล้างตัวกรอง</button>
+        </section>
+
+        <section class="content-grid">
+          <form class="lesson-form" id="lessonForm">
+            <div class="form-header">
+              <h2 id="formTitle">เพิ่มบทเรียน</h2>
+              <button class="ghost-button" id="cancelEditButton" type="button" hidden>ยกเลิกแก้ไข</button>
+            </div>
+
+            <input id="lessonId" type="hidden" />
+
+            <label class="field">
+              <span>ชื่อบทเรียน</span>
+              <input id="titleInput" name="title" type="text" placeholder="เช่น REST API เบื้องต้น" required />
+            </label>
+
+            <label class="field">
+              <span>หมวดหมู่</span>
+              <input id="categoryInput" name="category" type="text" placeholder="เช่น Backend" required />
+            </label>
+
+            <label class="field">
+              <span>สถานะ</span>
+              <select id="statusInput" name="status">
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+                <option value="archived">Archived</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>รายละเอียด</span>
+              <textarea id="descriptionInput" name="description" rows="7" placeholder="สรุปเนื้อหาหรือสิ่งที่ต้องจำ" required></textarea>
+            </label>
+
+            <button class="primary-button" type="submit" id="submitButton">บันทึกบทเรียน</button>
+            <p class="message" id="formMessage" role="status"></p>
+          </form>
+
+          <section class="lesson-panel" aria-live="polite">
+            <div class="list-header">
+              <div>
+                <h2>รายการบทเรียน</h2>
+                <p id="lessonCount">0 รายการ</p>
+              </div>
+            </div>
+            <div class="lesson-list" id="lessonList"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <template id="lessonTemplate">
+      <article class="lesson-item">
+        <div class="lesson-main">
+          <div class="lesson-title-row">
+            <h3></h3>
+            <span class="lesson-status"></span>
+          </div>
+          <p class="lesson-meta"></p>
+          <p class="lesson-description"></p>
+        </div>
+        <div class="lesson-actions">
+          <button class="edit-button" type="button">แก้ไข</button>
+          <button class="delete-button" type="button">ลบ</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
